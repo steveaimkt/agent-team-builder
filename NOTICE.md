@@ -2,6 +2,7 @@
 
 `skills/harness-builder` 는 revfactory/harness v2.1.0(Apache License 2.0)을 바탕으로 강의 실습용으로 고친 것입니다.
 원 저장소: https://github.com/revfactory/harness · 라이선스 전문은 같은 폴더의 `LICENSE` 입니다.
+`skills/loop-builder` 는 harness-builder 가 만든 오케스트레이터의 LOOP 칸만 채우는 수업용 스킬로, 같은 방식(게이트 2개 · 서브에이전트 위임 · 읽기 전용 검수)을 따릅니다.
 
 ## 바꾼 점
 

@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  그래프 그림 틀 · outputs/W6-그래프.html 로 저장합니다. 외부 라이브러리 없이 HTML + 인라인 SVG 하나입니다.
+  기호 다섯 (월요일 이론 그림과 같습니다 · 다른 뜻으로 쓰지 않습니다)
+  - 실선 화살표 = 순서 · 마름모 = 갈림길 · 되돌아가는 곡선 = 루프
+  - 점선 화살표 = 서브에이전트에게 맡김 · 점선 상자 = 스킬
+  - 점선은 이 두 뜻으로만 씁니다. 그림마다 아래 범례를 그대로 넣습니다
+  지키는 것
+  - 화면 1920×1080 · 바탕 크림 #FFF8F0 · 글씨와 테두리 잉크 #141413 · 갈림길과 곡선 코랄 #CC785C
+  - 위 줄 = 지금 · 아래 줄 = 갈림길 넣은 뒤. 1단계에서는 아래 줄 대신 안내 글 한 줄만 둡니다
+  - 단계 상자 240×100 · 단계 가운데끼리 340 간격. 서브에이전트에게 맡기는 단계는 아래로 점선 화살표 → 에이전트 이름 알약, 그 에이전트가 쓰는 스킬은 알약 아래 점선 상자
+  - 곡선이 둘이면 높이를 달리해 겹치지 않게 하고, 글씨는 곡선 위 또는 곡선과 상자 사이에 둡니다
+  - 아래 예시는 「작성 → 검수 → 갈림길 → 사람 확인 → 보고」입니다. 단계 이름 · 자리 · 조건은 오케스트레이터대로 바꿉니다
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W6 그래프</title>
+<style>
+  :root { --cream:#FFF8F0; --ink:#141413; --coral:#CC785C; --muted:#6C6A64; }
+  html,body { margin:0; background:var(--cream); }
+  svg { display:block; width:100vw; height:auto; max-width:1920px; margin:0 auto; }
+  text { font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif; fill:var(--ink); }
+  .box { fill:#FFFFFF; stroke:var(--ink); stroke-width:3; }
+  .t1 { font-size:30px; font-weight:700; text-anchor:middle; }
+  .t2 { font-size:20px; fill:var(--muted); text-anchor:middle; }
+  .seq { stroke:var(--ink); stroke-width:4; fill:none; }
+  .ask { stroke:var(--ink); stroke-width:3; fill:none; stroke-dasharray:10 8; }
+  .agent { fill:#FFFFFF; stroke:var(--ink); stroke-width:2; }
+  .ta { font-size:20px; font-weight:700; text-anchor:middle; }
+  .skill { fill:none; stroke:var(--ink); stroke-width:2; stroke-dasharray:8 6; }
+  .ts { font-size:18px; text-anchor:middle; fill:var(--muted); }
+  .loop { stroke:var(--coral); stroke-width:4; fill:none; }
+  .dia { fill:#FBE9E1; stroke:var(--coral); stroke-width:4; }
+  .lab { font-size:22px; font-weight:700; fill:var(--coral); text-anchor:middle; }
+  .row { font-size:28px; font-weight:800; }
+  .lg { font-size:22px; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="팀 흐름도">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#141413"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CC785C"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#FFF8F0"/>
+  <text x="80" y="80" style="font-size:46px;font-weight:800">트렌드 팀 흐름</text>
+  <text x="80" y="122" style="font-size:22px;fill:#6C6A64">오케스트레이터 .claude/skills/trend-team/SKILL.md · 단계는 메인이 진행합니다</text>
+
+  <!-- 위 줄: 지금 -->
+  <text class="row" x="80" y="200">① 지금</text>
+  <rect class="box" x="180" y="255" width="240" height="100" rx="18"/><text class="t1" x="300" y="316">작성</text>
+  <rect class="box" x="520" y="255" width="240" height="100" rx="18"/><text class="t1" x="640" y="316">검수</text>
+  <rect class="box" x="860" y="255" width="240" height="100" rx="18"/><text class="t1" x="980" y="302">사람 확인</text><text class="t2" x="980" y="334">검수표 보기</text>
+  <rect class="box" x="1200" y="255" width="240" height="100" rx="18"/><text class="t1" x="1320" y="302">보고</text><text class="t2" x="1320" y="334">outputs/</text>
+  <line class="seq" x1="420" y1="305" x2="514" y2="305" marker-end="url(#a)"/>
+  <line class="seq" x1="760" y1="305" x2="854" y2="305" marker-end="url(#a)"/>
+  <line class="seq" x1="1100" y1="305" x2="1194" y2="305" marker-end="url(#a)"/>
+  <line class="ask" x1="300" y1="355" x2="300" y2="401" marker-end="url(#a)"/>
+  <rect class="agent" x="190" y="405" width="220" height="44" rx="22"/><text class="ta" x="300" y="434">trend-planner</text>
+  <rect class="skill" x="175" y="462" width="250" height="40" rx="8"/><text class="ts" x="300" y="488">trend-collect · trend-pick</text>
+  <line class="ask" x1="640" y1="355" x2="640" y2="401" marker-end="url(#a)"/>
+  <rect class="agent" x="530" y="405" width="220" height="44" rx="22"/><text class="ta" x="640" y="434">trend-reviewer</text>
+  <path class="loop" d="M 640 255 C 640 190, 300 190, 300 249" marker-end="url(#c)"/>
+  <text class="lab" x="470" y="196">반려되면 다시 (최대 2번)</text>
+
+  <!-- 아래 줄: 갈림길 넣은 뒤 (1단계에서는 이 묶음 대신 안내 글 한 줄) -->
+  <text class="row" x="80" y="565">② 갈림길 넣은 뒤</text>
+  <rect class="box" x="180" y="660" width="240" height="100" rx="18"/><text class="t1" x="300" y="721">작성</text>
+  <rect class="box" x="520" y="660" width="240" height="100" rx="18"/><text class="t1" x="640" y="721">검수</text>
+  <polygon class="dia" points="980,610 1110,710 980,810 850,710"/>
+  <text x="980" y="702" style="font-size:22px;font-weight:700;text-anchor:middle">통과가</text>
+  <text x="980" y="732" style="font-size:22px;font-weight:700;text-anchor:middle">절반 미만?</text>
+  <rect class="box" x="1200" y="660" width="240" height="100" rx="18"/><text class="t1" x="1320" y="707">사람 확인</text><text class="t2" x="1320" y="739">검수표 보기</text>
+  <rect class="box" x="1540" y="660" width="240" height="100" rx="18"/><text class="t1" x="1660" y="707">보고</text><text class="t2" x="1660" y="739">outputs/</text>
+  <line class="seq" x1="420" y1="710" x2="514" y2="710" marker-end="url(#a)"/>
+  <line class="seq" x1="760" y1="710" x2="844" y2="710" marker-end="url(#a)"/>
+  <line class="seq" x1="1110" y1="710" x2="1194" y2="710" marker-end="url(#a)"/>
+  <text class="lab" x="1152" y="692" style="fill:#141413">아니오</text>
+  <line class="seq" x1="1440" y1="710" x2="1534" y2="710" marker-end="url(#a)"/>
+  <line class="ask" x1="300" y1="760" x2="300" y2="806" marker-end="url(#a)"/>
+  <rect class="agent" x="190" y="810" width="220" height="44" rx="22"/><text class="ta" x="300" y="839">trend-planner</text>
+  <rect class="skill" x="175" y="867" width="250" height="40" rx="8"/><text class="ts" x="300" y="893">trend-collect · trend-pick</text>
+  <line class="ask" x1="640" y1="760" x2="640" y2="806" marker-end="url(#a)"/>
+  <rect class="agent" x="530" y="810" width="220" height="44" rx="22"/><text class="ta" x="640" y="839">trend-reviewer</text>
+  <path class="loop" d="M 980 610 C 980 570, 250 570, 250 654" marker-end="url(#c)"/>
+  <text class="lab" x="620" y="572">예 · 출처를 바꿔 다시 모으기</text>
+  <path class="loop" d="M 640 660 C 640 615, 350 615, 350 654" marker-end="url(#c)"/>
+  <text class="lab" x="495" y="652">⛔ 반려되면 다시</text>
+
+  <!-- 범례 (그림마다 그대로) -->
+  <rect x="80" y="945" width="1760" height="100" rx="16" fill="#FFFFFF" stroke="#E6DFD8" stroke-width="2"/>
+  <line class="seq" x1="110" y1="995" x2="190" y2="995" marker-end="url(#a)"/><text class="lg" x="205" y="1003">실선 화살표 = 순서</text>
+  <line class="ask" x1="440" y1="995" x2="520" y2="995" marker-end="url(#a)"/><text class="lg" x="535" y="1003">점선 화살표 = 서브에이전트에게 맡김</text>
+  <rect class="skill" x="935" y="977" width="70" height="36" rx="6"/><text class="lg" x="1020" y="1003">점선 상자 = 스킬</text>
+  <polygon class="dia" points="1265,972 1297,995 1265,1018 1233,995"/><text class="lg" x="1312" y="1003">마름모 = 갈림길</text>
+  <path class="loop" d="M 1520 1010 C 1520 972, 1600 972, 1600 1004" marker-end="url(#c)"/><text class="lg" x="1620" y="1003">곡선 = 루프</text>
+</svg>
+</body>
+</html>
